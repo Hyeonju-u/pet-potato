@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFF4DC">
 <title>빡침 거름 감자</title>
 <meta name="description" content="욕을 먹을수록 잘 크는 감자 키우기 — 빡침 거름 감자 프로토타입">
@@ -344,6 +344,73 @@ textarea#rageInput.bump{animation:inputBump .3s ease;}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important;}
 }
+
+/* ---------- 기간 선택 ---------- */
+.period{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 6px;}
+.period-label{font-family:var(--font-display);font-size:13px;color:var(--ink-2);}
+.seg{display:inline-flex;border:2.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper);box-shadow:2px 2px 0 var(--line);}
+.seg button{border:0;background:transparent;padding:5px 15px;font-family:var(--font-display);font-size:13px;color:var(--ink-2);}
+.seg button+button{border-left:2px solid var(--line);}
+.seg button[aria-pressed="true"]{background:var(--line);color:#FFF4DC;}
+.seg button:disabled:not([aria-pressed="true"]){opacity:.45;}
+.seg button:focus-visible{outline:3px solid #2A7BC8;outline-offset:-3px;}
+.period-note{font-size:12px;color:var(--ink-2);margin:0 0 10px;line-height:1.45;}
+.twinkle{animation:twinkle 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}
+@keyframes twinkle{0%,100%{opacity:1;}50%{opacity:.3;}}
+body,.card,.chip,.tabs,.bubble,textarea#rageInput{transition:background-color .5s, color .5s, border-color .5s;}
+
+/* ---------- 밤 모드 (시간대에 따라 자동) ---------- */
+html[data-mode="dark"]{
+  color-scheme:dark;
+  --cream:#17110E;
+  --paper:#271D17;
+  --ink:#F6EAD8;
+  --ink-2:#CDB79F;
+  --ink-3:#A08A75;
+  --line:#080504;
+  --shadow:4px 5px 0 #000;
+}
+html[data-mode="dark"] body{background-image:radial-gradient(rgba(255,235,210,.06) 1.2px, transparent 1.4px);}
+html[data-mode="dark"] .tabs{background:#271D17;}
+html[data-mode="dark"] .tab[aria-selected="true"]{background:#F4C75C;color:#2B1A0E;}
+html[data-mode="dark"] .tool-btn.demo{background:#5B4720;}
+html[data-mode="dark"] .tool-btn.reset{background:#271D17;}
+html[data-mode="dark"] .tool-btn.reset.armed{background:#6B2A20;color:#FFD1C7;}
+html[data-mode="dark"] .bubble,html[data-mode="dark"] .bubble::after{background:#33271F;}
+html[data-mode="dark"] .badge.size{background:#F4C75C;color:#2B1A0E;}
+html[data-mode="dark"] .badge.stage.over{background:#FFB5A5;color:#4E0C0C;}
+html[data-mode="dark"] .chip{background:#33271F;}
+html[data-mode="dark"] .chip.variant{background:#5A4520;}
+html[data-mode="dark"] textarea#rageInput{background:#1C1511;color:var(--ink);box-shadow:inset 2px 2px 0 rgba(0,0,0,.35);}
+html[data-mode="dark"] textarea#rageInput::placeholder{color:#8B7461;}
+html[data-mode="dark"] .sig{background:#4A3A22;}
+html[data-mode="dark"] .quick button{background:#33271F;color:var(--ink);}
+html[data-mode="dark"] .quick button[data-kind="mild"]{background:#5A4A22;}
+html[data-mode="dark"] .quick button[data-kind="spicy"]{background:#6B4223;}
+html[data-mode="dark"] .quick button[data-kind="nuclear"]{background:#6B2B25;}
+html[data-mode="dark"] #lastLevelLabel{background:#3A2E25;}
+html[data-mode="dark"] #lastLevelLabel[data-level="mild"]{background:#5A4A22;}
+html[data-mode="dark"] #lastLevelLabel[data-level="spicy"]{background:#6B4223;}
+html[data-mode="dark"] #lastLevelLabel[data-level="nuclear"]{background:#6B2B25;color:#FFD1C7;}
+html[data-mode="dark"] .harvest-card{background:#3A2F18;}
+html[data-mode="dark"] .btn-over{background:#33271F;color:var(--ink);}
+html[data-mode="dark"] .btn-over.done{background:#6B2A20;}
+html[data-mode="dark"] .compare-banner{background:#4A3A18;}
+html[data-mode="dark"] .compare-main .delta{background:#2F241D;}
+html[data-mode="dark"] .delta.up{color:#FF9A78;}
+html[data-mode="dark"] .delta.down{color:#7CC4EE;}
+html[data-mode="dark"] .month-badge{background:#33271F;}
+html[data-mode="dark"] .month-badge.now{background:#5A4520;}
+html[data-mode="dark"] .month-badge.sample,html[data-mode="dark"] .cell-flag.sample{background:#3A2E25;}
+html[data-mode="dark"] .month-stats div{border-top-color:rgba(255,235,210,.18);}
+html[data-mode="dark"] .summary-tile.t1{background:#4A3A18;}
+html[data-mode="dark"] .summary-tile.t2{background:#5A2A22;}
+html[data-mode="dark"] .summary-tile.t3{background:#2E4A2A;}
+html[data-mode="dark"] .field-cell.now{background:#3F3019;}
+html[data-mode="dark"] .field-cell.hottest{background:#4A231D;}
+html[data-mode="dark"] .field-cell.empty{background:rgba(255,255,255,.04);}
+html[data-mode="dark"] .toast{background:#F4E4CC;color:#2B1A0E;}
+html[data-mode="dark"] .seg button[aria-pressed="true"]{background:#F4C75C;color:#2B1A0E;}
 </style>
 </head>
 <body>
@@ -360,6 +427,7 @@ textarea#rageInput.bump{animation:inputBump .3s ease;}
     </div>
     <div class="tools">
       <button class="tool-btn demo" type="button" data-action="demo" title="지난달과 올해 이전 달들을 샘플 데이터로 채워요">지난달 샘플 데이터 채우기 (데모)</button>
+      <button class="tool-btn theme" type="button" data-action="theme" id="themeBtn" title="시간대에 따라 배경이 바뀌어요. 눌러서 낮/밤으로 고정할 수 있어요">시간 배경 · 자동</button>
       <button class="tool-btn reset" type="button" data-action="reset" id="resetBtn">초기화</button>
     </div>
   </header>
@@ -398,13 +466,23 @@ textarea#rageInput.bump{animation:inputBump .3s ease;}
             <span class="chip variant" id="variantChip">품종 <b>둥글둥글 감자</b></span>
             <span class="chip" id="feedChip">총 욕 <b>0</b>번</span>
             <span class="chip" id="growthChip">누적 빡침 <b>0</b>점</span>
+            <span class="chip" id="dayChip">오늘 성장 <b>0%</b></span>
           </div>
         </div>
 
         <div class="col-right">
           <div class="card feed-card">
             <h2>거름 한 사발</h2>
-            <p class="hint">욕이든 짜증이든 다 좋아해요. 세게 부을수록 쑥쑥 커요.</p>
+            <p class="hint">욕이든 짜증이든 다 좋아해요. 세게 부을수록 더 크지만, 하루에 크는 양엔 한도가 있어요. 천천히 키워요.</p>
+            <div class="period" id="periodPick" role="group" aria-label="키우는 기간">
+              <span class="period-label">키우는 기간</span>
+              <div class="seg">
+                <button type="button" data-action="period" data-period="week">주간</button>
+                <button type="button" data-action="period" data-period="month">월간</button>
+                <button type="button" data-action="period" data-period="year">연간</button>
+              </div>
+            </div>
+            <p class="period-note" id="periodNote"></p>
             <textarea id="rageInput" rows="3" maxlength="400" placeholder="여기에 욕이나 짜증을 적어서 밀어 넣으세요… (예: 아 진짜 짜증나 죽겠다!!!)" aria-label="욕이나 짜증 입력"></textarea>
             <button class="btn-primary" type="button" data-action="feed" id="feedBtn">거름 주기</button>
             <div class="signals" id="signals" aria-live="polite"></div>
@@ -510,6 +588,16 @@ var store = {
 function pad2(n){ return n < 10 ? '0' + n : '' + n; }
 function ymOf(y, mIdx){ return y + '-' + pad2(mIdx + 1); }
 function nowDate(){ return new Date(); }
+function dayKeyOf(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function periodKeyOf(d, period){
+  if (period === 'year') return 'y' + d.getFullYear();
+  if (period === 'week'){
+    var back = (d.getDay() + 6) % 7; // 월요일 시작
+    var mon = new Date(d.getFullYear(), d.getMonth(), d.getDate() - back);
+    return 'w' + dayKeyOf(mon);
+  }
+  return ymOf(d.getFullYear(), d.getMonth());
+}
 function currentYm(){ var d = nowDate(); return ymOf(d.getFullYear(), d.getMonth()); }
 function parseYm(ym){ var p = String(ym).split('-'); return { y: +p[0], m: +p[1] }; }
 function prevYmOf(ym){
@@ -531,6 +619,13 @@ function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
 /* =========================================================
    2. 감자 규칙 (레벨 · 단계 · 품종 · 크기)
    ========================================================= */
+/* 성장 속도: 성장 단위(5단계=280)는 그대로 두고, 하루에 클 수 있는 양에 한도를 둬요.
+   daily = 하루 성장 한도 (월간: 약 20일 꾸준히 세게 부으면 다 커요) */
+var PERIODS = {
+  week:  { label: '주간', daily: 56, note: '일주일 안에 다 키우는 걸 목표로 해요.' },
+  month: { label: '월간', daily: 14, note: '한 달 동안 천천히 키워요.' },
+  year:  { label: '연간', daily: 2,  note: '일 년 내내 아주 천천히 키워요.' }
+};
 var LEVEL_SPICY = 40;
 var LEVEL_NUCLEAR = 75;
 var STAGE_THRESHOLDS = [12, 45, 100, 180, 280];
@@ -734,6 +829,12 @@ var REACTIONS = {
     '음, 맛이 밍밍하다. 짜증이나 한 스푼 더 얹어볼까?',
     '이 정도로는 눈도 안 떠. 진짜 빡친 걸로 가져와!'
   ],
+  full: [
+    '꺼억~ 오늘은 배불러! 나머지는 내일 먹을게.',
+    '오늘 영양은 충분해… 소화시킬 시간이 필요해!',
+    '배가 빵빵해! 속은 시원해졌지? 내일 또 와!',
+    '오늘치 거름 완료! 더 부어도 괜찮지만 오늘은 거의 안 커져~'
+  ],
   over: [
     '크하하!! 이 몸이 아직도 커진다고!!',
     '초거대 변이체의 위엄… 영양이 부족해!! 더 부어!!',
@@ -760,9 +861,14 @@ var state = {
   lastReaction: ''
 };
 
-function freshRun(){
+function freshRun(period){
   var d = nowDate();
+  period = PERIODS[period] ? period : 'month';
   return {
+    period: period,
+    periodKey: periodKeyOf(d, period),
+    dayKey: dayKeyOf(d),
+    dayGain: 0,
     id: 'r' + d.getTime() + Math.floor(Math.random() * 1000),
     month: ymOf(d.getFullYear(), d.getMonth()),
     startedAt: d.getTime(),
@@ -785,6 +891,10 @@ function normalizeRun(r){
   r.lastHeat = +r.lastHeat || 0;
   r.overgrowth = !!r.overgrowth;
   r.month = r.month || currentYm();
+  r.period = PERIODS[r.period] ? r.period : 'month';
+  r.periodKey = r.periodKey || r.month;
+  r.dayKey = r.dayKey || '';
+  r.dayGain = +r.dayGain || 0;
   return r;
 }
 function loadMonth(ym){
@@ -817,15 +927,14 @@ function loadCurrent(){
     return freshRun();
   }
   r = normalizeRun(r);
-  var cym = currentYm();
-  if (r.month !== cym){
-    // 달이 바뀌었어요: 키우던 감자는 지난달 도감으로 옮기고 새 씨감자를 시작해요.
+  if (r.periodKey !== periodKeyOf(nowDate(), r.period)){
+    // 기간(주/월/연)이 끝났어요: 키우던 감자는 도감으로 옮기고 새 씨감자를 시작해요.
     if (r.feeds > 0){
       var done = JSON.parse(JSON.stringify(r));
       done.harvestedAt = Date.now();
       addToMonth(done);
     }
-    r = freshRun();
+    r = freshRun(r.period);
     saveCurrent(r);
   }
   return r;
@@ -912,7 +1021,65 @@ function starSVG(x, y, r, fill, rot){
   return '<path d="M0,' + (-r) + ' Q' + (r * 0.2).toFixed(1) + ',' + (-r * 0.2).toFixed(1) + ' ' + r + ',0 Q' + (r * 0.2).toFixed(1) + ',' + (r * 0.2).toFixed(1) + ' 0,' + r + ' Q' + (-r * 0.2).toFixed(1) + ',' + (r * 0.2).toFixed(1) + ' ' + (-r) + ',0 Q' + (-r * 0.2).toFixed(1) + ',' + (-r * 0.2).toFixed(1) + ' 0,' + (-r) + 'Z" fill="' + fill + '" transform="translate(' + x + ' ' + y + ') rotate(' + (rot || 0) + ')"/>';
 }
 
-function artDefs(uid, v){
+/* =========================================================
+   시간대 배경 (사용자 기기 시간에 따라 자동 · 밤엔 다크 UI)
+   ========================================================= */
+var KEY_THEME = PREFIX + 'theme';
+var THEME_LABEL = { auto: '시간 배경 · 자동', day: '시간 배경 · 낮 고정', night: '시간 배경 · 밤 고정' };
+var PHASE_ART = {
+  day:   { sky: ['#B7E3F3', '#E6F3E4', '#FFF0CC'], sun: [302, 40],  cloud: '#FFFFFF', c1: 0.92, c2: 0.8,  hill1: '#A9D68A', hill2: '#86C172', shade: 0 },
+  dawn:  { sky: ['#8FA8E0', '#F6C3C0', '#FFE4B5'], sun: [300, 106], cloud: '#FFE6E0', c1: 0.85, c2: 0.7,  hill1: '#B2D597', hill2: '#8CBB7C', shade: 0.06 },
+  dusk:  { sky: ['#5E63B0', '#F0927A', '#FFD08A'], sun: [62, 108],  cloud: '#FFD2BC', c1: 0.8,  c2: 0.65, hill1: '#8DAE6C', hill2: '#6B9358', shade: 0.14 },
+  night: { sky: ['#0F1B3D', '#26376E', '#4B5C92'], sun: null,       cloud: '#9AA8D4', c1: 0.3,  c2: 0.22, hill1: '#3E6A58', hill2: '#2D5645', shade: 0.32 }
+};
+var NIGHT_STARS = [[40,18,3.4],[96,52,2.6],[140,22,3],[188,62,2.4],[250,14,3.2],[336,76,2.6],[22,78,2.4],[286,100,2.2],[214,98,2.4],[120,94,2.2],[72,108,2],[330,26,2.6]];
+function themeMode(){
+  var m = store.get(KEY_THEME);
+  return (m === 'day' || m === 'night') ? m : 'auto';
+}
+function phaseOfHour(h){
+  if (h >= 20 || h < 5) return 'night';
+  if (h < 8) return 'dawn';
+  if (h < 17) return 'day';
+  return 'dusk';
+}
+function currentPhase(){
+  var m = themeMode();
+  if (m === 'day') return 'day';
+  if (m === 'night') return 'night';
+  return phaseOfHour(nowDate().getHours());
+}
+function applyTheme(){
+  var ph = currentPhase();
+  var root = document.documentElement;
+  root.dataset.phase = ph;
+  root.dataset.mode = ph === 'night' ? 'dark' : 'light';
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', ph === 'night' ? '#17110E' : '#FFF4DC');
+  var b = $('themeBtn');
+  if (b) b.textContent = THEME_LABEL[themeMode()];
+}
+function cycleTheme(){
+  var order = ['auto', 'day', 'night'];
+  var next = order[(order.indexOf(themeMode()) + 1) % order.length];
+  store.set(KEY_THEME, next);
+  applyTheme();
+  renderGrow();
+  showToast(THEME_LABEL[next], 1600);
+}
+function sunSVG(x, y, uid){
+  var g = '<g transform="translate(' + x + ' ' + y + ')"><circle r="30" fill="#FFE28A" opacity=".35"/><circle r="16" fill="url(#' + uid + 'sun)" stroke="#D9A62E" stroke-width="3"/>';
+  for (var i = 0; i < 8; i++){
+    var a = i * Math.PI / 4;
+    g += '<line x1="' + (22 * Math.cos(a)).toFixed(1) + '" y1="' + (22 * Math.sin(a)).toFixed(1) + '" x2="' + (28 * Math.cos(a)).toFixed(1) + '" y2="' + (28 * Math.sin(a)).toFixed(1) + '" stroke="#E9B63B" stroke-width="3.5" stroke-linecap="round"/>';
+  }
+  return g + '</g>';
+}
+function moonSVG(x, y, uid){
+  return '<g transform="translate(' + x + ' ' + y + ')"><circle r="30" fill="#FFF3C4" opacity=".16"/><circle r="17" fill="#FFF6D6" stroke="#D8C98E" stroke-width="2.5" mask="url(#' + uid + 'moon)"/></g>';
+}
+
+function artDefs(uid, v, phase){
   var pal = {
     basic: ['#F9D97B', '#DFA03B'],
     devil: ['#FFB866', '#DB5E37'],
@@ -920,8 +1087,9 @@ function artDefs(uid, v){
     cactus: ['#E2D977', '#9FA84C'],
     lightning: ['#DDB768', '#8C6038']
   }[v] || ['#F9D97B', '#DFA03B'];
+  var SKY = (PHASE_ART[phase] || PHASE_ART.day).sky;
   return '<linearGradient id="' + uid + 'p" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="' + pal[0] + '"/><stop offset="1" stop-color="' + pal[1] + '"/></linearGradient>' +
-    '<linearGradient id="' + uid + 'sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B7E3F3"/><stop offset="0.72" stop-color="#E6F3E4"/><stop offset="1" stop-color="#FFF0CC"/></linearGradient>' +
+    '<linearGradient id="' + uid + 'sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + SKY[0] + '"/><stop offset="0.72" stop-color="' + SKY[1] + '"/><stop offset="1" stop-color="' + SKY[2] + '"/></linearGradient>' +
     '<linearGradient id="' + uid + 'soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9B6A45"/><stop offset="0.5" stop-color="#774C30"/><stop offset="1" stop-color="#4E2E1C"/></linearGradient>';
 }
 
@@ -1135,28 +1303,33 @@ function fullScene(run){
   var dispName = variantDisplay(run);
   var size = sizeOf(run.growth || 0);
   var aria = esc(stage + '단계 ' + STAGES[stage].name + ', ' + dispName + ', ' + size.toFixed(1) + 'cm');
-  var out = '<svg viewBox="0 0 360 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + aria + '"><defs>' + artDefs(uid, v) +
+  var ph = currentPhase();
+  var PH = PHASE_ART[ph];
+  var out = '<svg viewBox="0 0 360 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + aria + '"><defs>' + artDefs(uid, v, ph) +
+    '<mask id="' + uid + 'moon"><rect x="-30" y="-30" width="60" height="60" fill="#fff"/><circle cx="8" cy="-5" r="13" fill="#000"/></mask>' +
     '<radialGradient id="' + uid + 'sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF3B0"/><stop offset="1" stop-color="#FFD75E"/></radialGradient></defs>';
 
   // 하늘
   out += '<rect width="360" height="138" fill="url(#' + uid + 'sky)"/>';
-  // 해
-  out += '<g transform="translate(302 40)"><circle r="30" fill="#FFE28A" opacity=".35"/><circle r="16" fill="url(#' + uid + 'sun)" stroke="#D9A62E" stroke-width="3"/>';
-  for (var i = 0; i < 8; i++){
-    var a = i * Math.PI / 4;
-    out += '<line x1="' + (22 * Math.cos(a)).toFixed(1) + '" y1="' + (22 * Math.sin(a)).toFixed(1) + '" x2="' + (28 * Math.cos(a)).toFixed(1) + '" y2="' + (28 * Math.sin(a)).toFixed(1) + '" stroke="#E9B63B" stroke-width="3.5" stroke-linecap="round"/>';
+  // 별 (밤)
+  if (ph === 'night'){
+    NIGHT_STARS.forEach(function(st, i){
+      out += '<g class="twinkle" style="animation-delay:' + ((i % 5) * 0.6) + 's">' + starSVG(st[0], st[1], st[2], '#FFF6D6') + '</g>';
+    });
   }
-  out += '</g>';
+  // 해 / 달
+  out += (ph === 'night') ? moonSVG(302, 42, uid) : sunSVG(PH.sun[0], PH.sun[1], uid);
   // 구름
-  out += '<g fill="#FFFFFF" opacity=".92"><ellipse cx="62" cy="42" rx="26" ry="11"/><ellipse cx="82" cy="35" rx="17" ry="11"/><ellipse cx="44" cy="37" rx="14" ry="8"/></g>';
-  out += '<g fill="#FFFFFF" opacity=".8"><ellipse cx="212" cy="28" rx="20" ry="8"/><ellipse cx="227" cy="23" rx="12" ry="8"/></g>';
+  out += '<g fill="' + PH.cloud + '" opacity="' + PH.c1 + '"><ellipse cx="62" cy="42" rx="26" ry="11"/><ellipse cx="82" cy="35" rx="17" ry="11"/><ellipse cx="44" cy="37" rx="14" ry="8"/></g>';
+  out += '<g fill="' + PH.cloud + '" opacity="' + PH.c2 + '"><ellipse cx="212" cy="28" rx="20" ry="8"/><ellipse cx="227" cy="23" rx="12" ry="8"/></g>';
   // 언덕
-  out += '<path d="M0,130 C46,106 92,112 132,127 C172,108 238,104 280,124 C308,114 338,120 360,128 L360,138 L0,138 Z" fill="#A9D68A"/>';
-  out += '<path d="M0,132 C60,120 118,124 170,130 C236,116 300,120 360,130 L360,140 L0,140 Z" fill="#86C172"/>';
+  out += '<path d="M0,130 C46,106 92,112 132,127 C172,108 238,104 280,124 C308,114 338,120 360,128 L360,138 L0,138 Z" fill="' + PH.hill1 + '"/>';
+  out += '<path d="M0,132 C60,120 118,124 170,130 C236,116 300,120 360,130 L360,140 L0,140 Z" fill="' + PH.hill2 + '"/>';
   // 땅속 단면
   out += '<rect x="0" y="136" width="360" height="264" fill="url(#' + uid + 'soil)"/>';
   out += '<path d="M0,196 Q45,184 90,196 T180,196 T270,194 T360,198 L360,236 Q270,228 180,240 T0,236 Z" fill="#6A4229" opacity=".55"/>';
   out += '<path d="M0,316 Q70,300 140,316 T280,314 T360,318 L360,400 L0,400 Z" fill="#462918" opacity=".55"/>';
+  if (PH.shade > 0) out += '<rect x="0" y="136" width="360" height="264" fill="#0B0B2B" opacity="' + PH.shade + '"/>';
   // 자갈
   out += '<g fill="#C99A6B" opacity=".45"><ellipse cx="36" cy="176" rx="9" ry="5"/><ellipse cx="312" cy="204" rx="11" ry="6"/><ellipse cx="70" cy="262" rx="6" ry="4"/><ellipse cx="326" cy="332" rx="8" ry="5"/><ellipse cx="118" cy="372" rx="12" ry="6"/><ellipse cx="262" cy="356" rx="6" ry="4"/><ellipse cx="298" cy="180" rx="5" ry="3"/></g>';
   // 뿌리
@@ -1255,8 +1428,21 @@ function renderSignals(){
   if (b.length > 0) arr.push('<span class="sig">길이 보너스 +' + b.length + '</span>');
   if (b.intense > 0) arr.push('<span class="sig">강조어 ' + c.intenseHits + '개 +' + b.intense + '</span>');
   arr.push('<span class="sig">기본 +' + b.base + '</span>');
-  if (r.gained > r.heat) arr.push('<span class="sig">오버성장 ×1.5 (+' + (r.gained - r.heat) + ')</span>');
+  if (r.over) arr.push('<span class="sig">오버성장 ×1.5</span>');
+  arr.push('<span class="sig">성장 +' + (Math.round(r.gained * 10) / 10) + '</span>');
   box.innerHTML = arr.join('');
+}
+
+function renderPeriod(run){
+  var box = $('periodPick');
+  if (!box) return;
+  var locked = run.feeds > 0;
+  Array.prototype.forEach.call(box.querySelectorAll('button[data-period]'), function(b){
+    b.setAttribute('aria-pressed', b.dataset.period === run.period ? 'true' : 'false');
+    b.disabled = locked;
+  });
+  var P = PERIODS[run.period] || PERIODS.month;
+  $('periodNote').textContent = P.label + ' · ' + P.note + (locked ? ' 키우는 중에는 기간을 바꿀 수 없어요. 수확하면 다시 고를 수 있어요.' : ' 첫 욕을 붓기 전까지만 바꿀 수 있어요.');
 }
 
 function renderGrow(){
@@ -1273,7 +1459,12 @@ function renderGrow(){
   $('sizeBadge').textContent = size.toFixed(1) + 'cm';
   $('variantChip').innerHTML = '품종 <b>' + esc(variantDisplay(run)) + '</b>';
   $('feedChip').innerHTML = '총 욕 <b>' + run.feeds + '</b>번';
-  $('growthChip').innerHTML = '누적 빡침 <b>' + run.growth + '</b>점';
+  $('growthChip').innerHTML = '누적 빡침 <b>' + Math.round(run.totalHeat) + '</b>점';
+  var PP = PERIODS[run.period] || PERIODS.month;
+  var todayGain = (run.dayKey === dayKeyOf(nowDate())) ? run.dayGain : 0;
+  var dayPct = clamp(Math.round(todayGain / PP.daily * 100), 0, 100);
+  $('dayChip').innerHTML = '오늘 성장 <b>' + dayPct + '%</b>';
+  renderPeriod(run);
 
   // 말풍선
   var bubble = $('bubble');
@@ -1298,7 +1489,7 @@ function renderGrow(){
       if (c.repeatCount) parts.push('반복 부호 ' + c.repeatCount + '개');
       if (c.intenseHits) parts.push('강조어 ' + c.intenseHits + '개');
       note.textContent = parts.length ? (parts.join(' · ') + ' → ' + state.lastResult.heat + '점') : '분노 신호 없음 → 기본 8점';
-      if (state.lastResult.gained > state.lastResult.heat) note.textContent += ' · 오버성장 +' + (state.lastResult.gained - state.lastResult.heat) + '점';
+      note.textContent += ' · 성장 +' + (Math.round(state.lastResult.gained * 10) / 10);
     } else {
       note.textContent = '저장된 마지막 거름의 온도예요. 40점부터 매운맛, 75점부터 핵불닭맛!';
     }
@@ -1320,16 +1511,16 @@ function renderGrow(){
     hc.hidden = false;
     if (over){
       hc.innerHTML = '<h2>초거대 변이체 모드 ON</h2>' +
-        '<p class="hint">지금도 계속 크는 중! 욕을 먹일 때마다 빡침 점수의 1.5배로 폭주 성장해요.</p>' +
+        '<p class="hint">지금도 계속 크는 중! 욕을 먹일 때마다 성장이 1.5배로 빨라져요.</p>' +
         '<div class="harvest-actions">' +
-        '<button class="btn-harvest" type="button" data-action="harvest">수확해서 이번 달 도감에 저장</button>' +
+        '<button class="btn-harvest" type="button" data-action="harvest">수확해서 도감에 저장</button>' +
         '<button class="btn-over done" type="button" disabled>계속 욕먹이며 초거대 성장 중…</button>' +
         '</div>';
     } else {
       hc.innerHTML = '<h2>다 컸다! 어떻게 할까?</h2>' +
-        '<p class="hint">수확해서 이번 달 도감에 저장하거나, 계속 욕을 먹여 \'초거대 변이체\'로 오버성장시킬 수 있어요.</p>' +
+        '<p class="hint">수확해서 도감에 저장하거나, 계속 욕을 먹여 \'초거대 변이체\'로 오버성장시킬 수 있어요.</p>' +
         '<div class="harvest-actions">' +
-        '<button class="btn-harvest" type="button" data-action="harvest">수확해서 이번 달 도감에 저장</button>' +
+        '<button class="btn-harvest" type="button" data-action="harvest">수확해서 도감에 저장</button>' +
         '<button class="btn-over" type="button" data-action="overgrow">계속 욕먹이며 초거대 변이체로 키우기</button>' +
         '</div>';
     }
@@ -1625,10 +1816,17 @@ function handleFeed(){
     run.overgrowth = true;
     enteredOver = true;
   }
-  var gained = Math.round(a.heat * (run.overgrowth ? 1.5 : 1));
+  // 하루 성장 한도: 오늘 많이 클수록 같은 욕도 덜 커져요.
+  var P = PERIODS[run.period] || PERIODS.month;
+  var today = dayKeyOf(nowDate());
+  if (run.dayKey !== today){ run.dayKey = today; run.dayGain = 0; }
+  var room = Math.max(0.1, 1 - run.dayGain / P.daily);
+  var base = (P.daily / 3) * (a.heat / 100);
+  var gained = Math.round(base * room * (run.overgrowth ? 1.5 : 1) * 100) / 100;
+  run.dayGain = Math.round((run.dayGain + gained) * 100) / 100;
   run.feeds += 1;
   run.totalHeat += a.heat;
-  run.growth += gained;
+  run.growth = Math.round((run.growth + gained) * 100) / 100;
   run.maxHeat = Math.max(run.maxHeat, a.heat);
   run.lastHeat = a.heat;
   run.updatedAt = Date.now();
@@ -1636,8 +1834,13 @@ function handleFeed(){
   saveCurrent();
 
   var afterStage = stageOf(run.growth);
-  state.lastResult = { heat: a.heat, level: a.level, breakdown: a.breakdown, counts: a.counts, neutral: a.neutral, gained: gained };
+  state.lastResult = { heat: a.heat, level: a.level, breakdown: a.breakdown, counts: a.counts, neutral: a.neutral, gained: gained, over: run.overgrowth };
   var reaction = pickReaction(a.level.key, a.neutral, run.overgrowth);
+  if (run.dayGain >= P.daily * 0.85){
+    var fullPool = REACTIONS.full.filter(function(x){ return x !== state.lastReaction; });
+    reaction = fullPool[Math.floor(Math.random() * fullPool.length)];
+    state.lastReaction = reaction;
+  }
   state.bubbleText = reaction;
   input.value = '';
 
@@ -1655,7 +1858,7 @@ function handleFeed(){
   showStamp(a.level, a.heat);
 
   if (enteredOver){
-    showToast('초거대 변이체 모드 진입! 이제 빡침 점수의 1.5배로 폭주 성장해요!', 3200);
+    showToast('초거대 변이체 모드 진입! 이제 성장이 1.5배로 빨라져요! (하루 한도는 그대로예요)', 3200);
   } else if (afterStage > beforeStage){
     if (afterStage === 5) showToast('단계 업! 5단계 · 다 컸어요! 수확하거나 계속 키워보세요', 3200);
     else showToast('단계 업! ' + afterStage + '단계 · ' + STAGES[afterStage].name, 2200);
@@ -1669,7 +1872,7 @@ function startOvergrowth(){
   run.updatedAt = Date.now();
   saveCurrent();
   state.lastResult = null;
-  state.bubbleText = '크하하!! 초거대 변이체 모드 ON!! 이제부터 빡침 점수 1.5배로 자란다!!';
+  state.bubbleText = '크하하!! 초거대 변이체 모드 ON!! 이제부터 1.5배로 자란다!!';
   renderAll();
   updateBubble(state.bubbleText);
   playDance();
@@ -1684,7 +1887,7 @@ function harvest(){
   done.harvestedAt = Date.now();
   addToMonth(done);
   var ym = run.month;
-  state.current = freshRun();
+  state.current = freshRun(run.period);
   saveCurrent();
   state.lastResult = null;
   state.bubbleText = '다음 씨감자야! 또 욕 부어줘!';
@@ -1756,6 +1959,18 @@ document.addEventListener('click', function(e){
     }
     return;
   }
+  if (act === 'theme'){ cycleTheme(); return; }
+  if (act === 'period'){
+    var cur = state.current;
+    var pk = target.dataset.period;
+    if (cur.feeds > 0 || !PERIODS[pk]) return;
+    cur.period = pk;
+    cur.periodKey = periodKeyOf(nowDate(), pk);
+    saveCurrent();
+    renderGrow();
+    showToast(PERIODS[pk].label + '로 키워요! ' + PERIODS[pk].note, 2200);
+    return;
+  }
   if (act === 'harvest'){ harvest(); return; }
   if (act === 'overgrow'){ startOvergrowth(); return; }
 });
@@ -1785,8 +2000,16 @@ document.addEventListener('keydown', function(e){
    ========================================================= */
 function init(){
   state.current = loadCurrent();
+  applyTheme();
   setTab('grow');
   renderAll();
+  // 시간이 흘러 배경 시간대가 바뀌면 자동으로 갈아입어요
+  setInterval(function(){
+    if (currentPhase() !== document.documentElement.dataset.phase){
+      applyTheme();
+      renderGrow();
+    }
+  }, 60000);
 }
 
 init();
